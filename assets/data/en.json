@@ -136,25 +136,24 @@
     "text": null,
     "items": [
       {
+        "id": "sage",
+        "title": "SAGE",
+        "subtitle": ["Schema-Aware Generation Engine: differentially private synthetic tabular data, generated and evaluated end to end"],
+        "detail": null,
+        "bullets": [
+          "Built a differentially private synthetic data generator that fine-tunes small language models with LoRA and Opacus on tabular data, retaining up to 96.5% of real-data utility."
+        ],
+        "links": {"website": "Visit website", "repository": "View repository"}
+      },
+      {
         "id": "chesslm",
         "title": "chesSLM",
         "subtitle": ["Decoder-only Language Model Trained on Chess Games"],
         "detail": null,
         "bullets": [
-          "Engineered a ~100M-parameter Transformer from scratch in PyTorch featuring Pre-LN blocks, Rotary Positional Embeddings (RoPE), and FlashAttention kernels.",
-          "Trained via a two-stage curriculum (mixed precision, gradient accumulation, cosine decay) and packaged as a standalone UCI chess engine rated ~1650 Elo."
+          "Engineered a ~100M-parameter Transformer from scratch in PyTorch with Pre-LN blocks, RoPE, and FlashAttention, trained via a two-stage curriculum (mixed precision, gradient accumulation, cosine decay) and packaged as a UCI chess engine rated ~1650 Elo."
         ],
-        "links": {"repository": "View repository", "dataset": "View dataset", "model": "View model"}
-      },
-      {
-        "id": "epsiloc",
-        "title": "epsiloc",
-        "subtitle": ["Local Differential Privacy Library for Tabular Data"],
-        "detail": null,
-        "bullets": [
-          "Implemented vectorized Laplace and randomized response perturbation algorithms in Python for local differential privacy enforcement on structured datasets."
-        ],
-        "links": {"repository": "View repository"}
+        "links": {"model": "View model", "dataset": "View dataset", "repository": "View repository"}
       }
     ]
   },
@@ -288,9 +287,9 @@
         "subtitle": ["Fast-paced 2D retro shooter"],
         "detail": null,
         "bullets": [
-          "Engineered a 2D web arcade shooter with weapon-recoil physics acting as the primary navigation mechanic, built natively with HTML5 Canvas and JavaScript without external runtime dependencies."
+          "Engineered a 2D web arcade shooter where weapon recoil is the primary navigation mechanic, built with HTML5 Canvas and JavaScript with no external dependencies."
         ],
-        "links": {"repository": "View repository", "website": "Visit website"}
+        "links": {"website": "Visit website", "repository": "View repository"}
       },
       {
         "id": "txturl",
@@ -300,7 +299,17 @@
         "bullets": [
           "Built a zero-backend text editor compressing and encoding Markdown notes directly into the URL hash fragment for serverless document sharing."
         ],
-        "links": {"repository": "View repository", "website": "Visit website"}
+        "links": {"website": "Visit website", "repository": "View repository"}
+      },
+      {
+        "id": "epsiloc",
+        "title": "epsiloc",
+        "subtitle": ["Local Differential Privacy Library for Tabular Data"],
+        "detail": null,
+        "bullets": [
+          "Implemented vectorized Laplace and randomized response perturbation algorithms in Python for local differential privacy enforcement on structured datasets."
+        ],
+        "links": {"repository": "View repository"}
       },
       {
         "id": "scoretracker",
@@ -310,7 +319,7 @@
         "bullets": [
           "Developed an offline-first Progressive Web App with responsive score sheets, turn logs, and persistent local storage for multiplayer games."
         ],
-        "links": {"repository": "View repository", "website": "Visit website"}
+        "links": {"website": "Visit website", "repository": "View repository"}
       },
       {
         "id": "toolstab",
@@ -320,7 +329,7 @@
         "bullets": [
           "Published a lightweight, privacy-focused browser extension providing an offline startpage with productivity tools such as a notepad, clipboard, bookmarks and a to-do list."
         ],
-        "links": {"repository": "View repository", "website": "Visit website"}
+        "links": {"website": "Visit website", "repository": "View repository"}
       }
     ]
   }

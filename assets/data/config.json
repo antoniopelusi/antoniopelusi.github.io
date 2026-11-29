@@ -138,23 +138,24 @@
     "projects": {
       "layout": "entries",
       "items": {
+        "sage": {
+          "url": "https://github.com/antoniopelusi/sage",
+          "date": ["2026-11"],
+          "icons": null,
+          "links": [
+            {"type": "website", "url": "/sage/"},
+            {"type": "repository", "url": "https://github.com/antoniopelusi/sage"}
+          ],
+          "cvBody": true
+        },
         "chesslm": {
           "url": "https://github.com/antoniopelusi/chesslm",
           "date": ["2026-06"],
           "icons": null,
           "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/chesslm"},
+            {"type": "model", "url": "https://huggingface.co/antoniopelusi/chesslm"},
             {"type": "dataset", "url": "https://huggingface.co/datasets/antoniopelusi/chesslm-dataset"},
-            {"type": "model", "url": "https://huggingface.co/antoniopelusi/chesslm"}
-          ],
-          "cvBody": true
-        },
-        "epsiloc": {
-          "url": "https://github.com/antoniopelusi/epsiloc",
-          "date": ["2025-10"],
-          "icons": null,
-          "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/epsiloc"}
+            {"type": "repository", "url": "https://github.com/antoniopelusi/chesslm"}
           ],
           "cvBody": true
         }
@@ -219,8 +220,8 @@
           "date": ["2026-03"],
           "icons": null,
           "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/recoilisland"},
-            {"type": "website", "url": "/recoilisland/"}
+            {"type": "website", "url": "/recoilisland/"},
+            {"type": "repository", "url": "https://github.com/antoniopelusi/recoilisland"}
           ],
           "cvBody": true
         },
@@ -229,8 +230,17 @@
           "date": ["2026-02"],
           "icons": null,
           "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/txturl"},
-            {"type": "website", "url": "/txturl/"}
+            {"type": "website", "url": "/txturl/"},
+            {"type": "repository", "url": "https://github.com/antoniopelusi/txturl"}
+          ],
+          "cvBody": true
+        },
+        "epsiloc": {
+          "url": "https://github.com/antoniopelusi/epsiloc",
+          "date": ["2025-10"],
+          "icons": null,
+          "links": [
+            {"type": "repository", "url": "https://github.com/antoniopelusi/epsiloc"}
           ],
           "cvBody": true
         },
@@ -239,8 +249,8 @@
           "date": ["2025-02"],
           "icons": null,
           "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/scoretracker"},
-            {"type": "website", "url": "/scoretracker/"}
+            {"type": "website", "url": "/scoretracker/"},
+            {"type": "repository", "url": "https://github.com/antoniopelusi/scoretracker"}
           ],
           "cvBody": true
         },
@@ -249,8 +259,8 @@
           "date": ["2025-01"],
           "icons": null,
           "links": [
-            {"type": "repository", "url": "https://github.com/antoniopelusi/toolstab"},
-            {"type": "website", "url": "/toolstab/"}
+            {"type": "website", "url": "/toolstab/"},
+            {"type": "repository", "url": "https://github.com/antoniopelusi/toolstab"}
           ],
           "cvBody": true
         }
@@ -326,7 +336,7 @@
           },
           {
             "section": "projects",
-            "ids": ["chesslm", "epsiloc"]
+            "ids": ["sage", "chesslm"]
           },
           {
             "section": "awards",
@@ -342,7 +352,7 @@
           },
           {
             "section": "other-projects",
-            "ids": ["recoilisland", "txturl", "scoretracker", "toolstab"]
+            "ids": ["recoilisland", "txturl", "epsiloc", "scoretracker", "toolstab"]
           }
         ]
       ]
@@ -381,7 +391,7 @@
           },
           {
             "section": "projects",
-            "ids": ["chesslm", "epsiloc"]
+            "ids": ["sage", "chesslm"]
           }
         ],
         [
