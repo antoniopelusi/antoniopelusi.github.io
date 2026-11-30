@@ -15,7 +15,7 @@ Requires Node 22 (`.nvmrc`) and Python 3 for `make run`.
 
 ```
 tools/build.mjs          generator
-assets/data/             config.json, en.json, it.json
+assets/data/             site.json (all content and settings)
 assets/css/              base.css, site.css, cv.css
 assets/js/               site.js, cv.js
 assets/icons/            site/, cv/, favicon/ (includes site.webmanifest)
@@ -32,30 +32,59 @@ sitemap.xml
 
 ## Editing
 
-Everything the build uses lives in three JSON files in `assets/data/`. After any change, run `make build`.
+Everything the build uses lives in one file, `assets/data/site.json`. After any change, run `make build`.
 
-- `config.json`: everything that does not depend on the language.
-  - `site`: name, URL, app title, repository, Search Console token, languages, `indexLanguages` (languages search engines may index; the others get `noindex` and no hreflang), assets path, fonts, title and description templates.
-  - `person`: data for the JSON-LD (affiliation, alma mater, skill used for `knowsAbout`, contacts used for `sameAs`). It is English-only.
-  - `contacts`: every contact is `{ label, url, text }`, with `null` for what is missing. `text` is always written explicitly, except for website, CV and language-switch, whose URL and text the build derives from the page URLs (leave them `null`). Every key in `en.json`/`it.json` `contacts` must exist here; their non-null values (`label`, `text`) override these.
-  - `sections`: everything about a section that does not depend on the language, in display order. `layout` is `text`, `entries` or `tags`. Each item, by `id`, has `url`, `date` (`["YYYY-MM"]` or `["YYYY-MM", "YYYY-MM"]`, printed with the month names of `ui.months`), `icons` (logo names in `assets/icons/<page>/articles/`, one per `subtitle` line) and `links` (`[{ type, url }]`, shown in this order; `type` picks the icon) and `cvBody` (`true` or `false`: with `false` the CV shows only the title/date and subtitle lines, without links and bullets; the site always shows the full entry; ignored in `tags` sections). `null` when unused.
-  - `format`, `footer`: separators, footer credits.
-  - `pages`: for the site and the CV, URLs, viewport, toolbar actions, nav, icon sets, contact rows and the sections shown in each column. The CV `<title>`, which is also the PDF filename when printing, is `pages.cv.title`.
-- `en.json`, `it.json`: translated content and UI labels.
-  - `meta`: `headline`, `description` and `jobTitle`, combined with the name by the title and description templates in `config.json`.
-  - `ui`: labels for navigation, toolbar and footer, and the 12 month names (`months`) used to print dates.
-  - `contacts`: translatable `label`/`text` of contacts such as `location` and `phone`.
-  - Sections, in the order of `config.sections` (`summary`, `education`, `experience`, `publications`, `projects`, `awards`, `skills`, `other-experience`, `other-projects`): each has `title`, `text` and `items`, `null` when unused. Each entry has `id`, `title`, `subtitle`, `detail`, `bullets` and `links`, `null` when empty. `links` maps each link `type` of that entry in `config.sections` to its text (`{ "repository": "View repository" }`): with a `url` in the config it is a link showing the text, without it the text is shown unlinked. In `tags` sections (skills) `title` is the label and `subtitle` the list of tags. Ids, link types and key order must match `config.sections`, and `en.json` and `it.json` must have the same shape: the build stops with an error otherwise.
+It has two parts: `config` (site-wide settings) and `sections` (the records, in display order).
+
+**Texts in two languages.** A text that differs between languages is written as `{ "en": "...", "it": "..." }`; both keys are required. A value that is the same in every language (a name, a number, a month such as "Feb") is written once as a plain string. A list of texts (`subtitle`, `bullets`, `text`) is an array of such values, one per line, and each line is localized on its own.
+
+### `config`
+
+- `site`: name, URL, app title, repository, Search Console token, languages, `indexLanguages` (languages search engines may index; the others get `noindex` and no hreflang), assets path, fonts, title and description templates.
+- `person`: data for the JSON-LD (affiliation, alma mater, skill used for `knowsAbout`, contacts used for `sameAs`). It is English-only.
+- `contacts`: every contact is `{ label, url, text }`, with `null` for what is missing. Website, CV and language-switch are derived from the page URLs (leave them `null`). `label` and `text` may be `{ en, it }` (e.g. `location`).
+- `meta`: `headline`, `description` and `jobTitle`, combined with the name by the title and description templates in `site`.
+- `title`: the lines under the name in the header.
+- `ui`: labels for navigation, toolbar and footer, and the 12 month names (`months`) used to print dates.
+- `format`, `footer`: separators, footer credits.
+
+### `sections`
+
+An array: sections, and the records inside them, are shown in the order they have here, on the site and on the CV. A section is `{ id, layout, title, text | items }`; `layout` is `text` (uses `text`, a list of paragraphs), `entries` or `tags` (both use `items`). A section is shown on a page only if it has at least one visible paragraph or record.
+
+A record always has all these keys, in this order, with `null` when unused:
+
+| key | meaning |
+| --- | --- |
+| `id` | unique within its section |
+| `cv` | `true` or `false`, required: with `false` the record is only on the site |
+| `date` | `["YYYY-MM"]` or `["YYYY-MM", "YYYY-MM"]`, printed with `ui.months` |
+| `icons` | logo names in `assets/icons/<page>/articles/`, one per `subtitle` line |
+| `title` | record title (in `tags` sections, the label) |
+| `subtitle` | list of lines (in `tags` sections, the tags) |
+| `detail` | short text after the subtitle, e.g. a grade |
+| `bullets` | list of bullet points |
+| `links` | `[{ type, url, cv, text }]`, shown in this order; `type` picks the icon, `text` is localized. With `url: null` the text is shown unlinked. `cv` is `true` or `false`, required on every link |
+
+On the CV the title of a record is a link to its one link with `cv: true` (at most one per record, and it needs a `url`); with none, the title is plain text. The CV never lists the links.
+
+To add a record, copy an existing one into the right section at the right position and edit it: nothing else needs touching.
+
+### Pages
+
+The pages are fixed in `tools/build.mjs`, not in the data. The site shows every record with its links; the CV shows only the records with `cv: true`, never the link list, and splits into two pages at `awards`. URLs are `/`, `/it/`, `/cv/`, `/cv/it/`. The CV `<title>`, which is also the PDF filename when printing, is `CV_<name>_<lang>`.
+
+The build stops with an error on a missing language, a missing `cv`, an invalid date, an icon/subtitle mismatch or a duplicate `id`.
 
 Do not edit the generated `.html` files. Style lives in `base.css` (shared rules), with `site.css` and `cv.css` setting the variables.
 
 ## Using this as a template
 
-After editing the three JSON files and running `make build`, update the files the build does not generate:
+After editing `assets/data/site.json` and running `make build`, update the files the build does not generate:
 
 - `assets/icons/favicon/`: favicon images and `site.webmanifest` (name, short name and theme colors).
 - `404.html`: name, title, description, app title, fonts and favicon.
-- `assets/icons/site/articles/`: logos of the institutions used in `sections.*.items.*.icons`.
+- `assets/icons/site/articles/`: logos of the institutions used in `sections[].items[].icons`.
 - `sitemap.xml`, `humans.txt`, `robots.txt`: URLs, name and contacts.
-- The repository must be named `<username>.github.io`, and `site.url` in `config.json` must match.
-- `site.verification` in `config.json`: use your own Search Console token or remove it.
+- The repository must be named `<username>.github.io`, and `config.site.url` in `site.json` must match.
+- `config.site.verification` in `site.json`: use your own Search Console token or remove it.

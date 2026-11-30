@@ -3,12 +3,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DATA_DIR = "assets/data";
+const DATA_FILE = "assets/data/site.json";
 
-const readJSON = (...parts) => JSON.parse(fs.readFileSync(path.join(ROOT, ...parts), "utf8"));
-
-const config = readJSON(DATA_DIR, "config.json");
-const { site, person, format, footer: FOOTER, sections: SECTIONS, pages: PAGES } = config;
+const { config, sections: SECTIONS } = JSON.parse(
+  fs.readFileSync(path.join(ROOT, DATA_FILE), "utf8"),
+);
+const { site, person, format, footer: FOOTER } = config;
+const SECTION_IDS = SECTIONS.map((section) => section.id);
 
 const LANGS = Object.keys(site.languages);
 const HOST = new URL(site.url).host;
@@ -28,6 +29,46 @@ for (const code of INDEXED) {
 if (!INDEXED.includes(site.defaultLang)) fail("indexLanguages must include defaultLang");
 
 const otherLang = (lang) => LANGS.find((code) => code !== lang);
+
+const pageUrl = (page, lang) =>
+  `${page === "cv" ? "/cv" : ""}${lang === site.defaultLang ? "/" : `/${lang}/`}`;
+
+const PAGES = {
+  site: {
+    title: "{title}",
+    viewport: "width=device-width, initial-scale=1",
+    frames: false,
+    footer: true,
+    links: true,
+    linkTitles: false,
+    nav: true,
+    actions: [],
+    untitled: ["summary"],
+    icons: ["links", "sections", "articles", "footer"],
+    contacts: [
+      ["translate", "cv", "email", "linkedin", "scholar", "orcid", "github", "huggingface"],
+    ],
+    pageBreak: null,
+  },
+  cv: {
+    title: "CV_{nameFile}_{lang}",
+    viewport: "width=device-width",
+    frames: true,
+    footer: false,
+    links: false,
+    linkTitles: true,
+    nav: false,
+    actions: ["back", "translate", "outline", "print"],
+    untitled: [],
+    icons: ["links", "ui"],
+    contacts: [
+      ["email", "phone"],
+      ["website", "github", "linkedin"],
+      ["scholar", "orcid"],
+    ],
+    pageBreak: "awards",
+  },
+};
 
 const fill = (template, vars) =>
   template.replace(/\{(\w+)\}/g, (_, key) => {
@@ -50,131 +91,109 @@ const escapeText = (value) =>
 
 const escapeAttr = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 
+const DATE_FORMAT = /^\d{4}-(0[1-9]|1[0-2])$/;
+const LAYOUTS = ["text", "entries", "tags"];
 const REQUIRED = {
   meta: ["headline", "description", "jobTitle"],
   ui: ["nav", "tools", "actions", "months", "footer"],
 };
-
-const NON_SECTIONS = ["meta", "ui", "title", "contacts"];
-const SECTION_KEYS = ["title", "text", "items"];
-const ITEM_KEYS = ["id", "title", "subtitle", "detail", "bullets", "links"];
-const CONFIG_SECTION_KEYS = ["layout", "items"];
-const CONFIG_ITEM_KEYS = ["url", "date", "icons", "links", "cvBody"];
-const DATE_FORMAT = /^\d{4}-(0[1-9]|1[0-2])$/;
-const CONFIG_LINK_KEYS = ["type", "url"];
-const LAYOUTS = ["text", "entries", "tags"];
+const ITEM_KEYS = ["id", "cv", "date", "icons", "title", "subtitle", "detail", "bullets", "links"];
+const LINK_KEYS = ["type", "url", "cv", "text"];
 const sameKeys = (object, keys) => JSON.stringify(Object.keys(object)) === JSON.stringify(keys);
 const orEmpty = (value) => (value === null ? [] : value);
 
-for (const [name, section] of Object.entries(SECTIONS)) {
-  if (!sameKeys(section, CONFIG_SECTION_KEYS)) {
-    fail(`config.sections.${name} must have keys ${CONFIG_SECTION_KEYS.join(", ")}`);
-  }
-  if (!LAYOUTS.includes(section.layout)) fail(`config.sections.${name}.layout is invalid`);
-  if (section.items === null) continue;
-  for (const [id, item] of Object.entries(section.items)) {
-    if (!sameKeys(item, CONFIG_ITEM_KEYS)) {
-      fail(`config.sections.${name}.items.${id} must have keys ${CONFIG_ITEM_KEYS.join(", ")}`);
-    }
-    if (typeof item.cvBody !== "boolean") {
-      fail(`config.sections.${name}.items.${id}: cvBody must be true or false`);
-    }
-    for (const date of orEmpty(item.date)) {
-      if (!DATE_FORMAT.test(date)) fail(`config.sections.${name}.items.${id}: date "${date}" is invalid (YYYY-MM)`);
-    }
-    for (const link of orEmpty(item.links)) {
-      if (!sameKeys(link, CONFIG_LINK_KEYS)) {
-        fail(`config.sections.${name}.items.${id}: each link must have ${CONFIG_LINK_KEYS.join(", ")}`);
-      }
-    }
-  }
-}
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
-const loadData = (lang) => {
-  const data = readJSON(DATA_DIR, `${lang}.json`);
-  for (const [group, keys] of Object.entries(REQUIRED)) {
-    for (const key of keys) {
-      if (data[group]?.[key] === undefined) fail(`${lang}.json: missing "${group}.${key}"`);
-    }
+// A value written once is shared by all languages; {en, it} gives one text per language.
+const localize = (value, lang, where) => {
+  if (Array.isArray(value)) return value.map((v, i) => localize(v, lang, `${where}[${i}]`));
+  if (!isObject(value)) return value;
+  if (Object.keys(value).some((key) => LANGS.includes(key))) {
+    if (!sameKeys(value, LANGS)) fail(`${where}: must have exactly ${LANGS.join(", ")}`);
+    if (typeof value[lang] !== "string" || value[lang] === "") fail(`${where}: empty text (${lang})`);
+    return value[lang];
   }
-  if (!Array.isArray(data.title)) fail(`${lang}.json: "title" must be an array of lines`);
-  if (!Array.isArray(data.ui.months) || data.ui.months.length !== 12) {
-    fail(`${lang}.json: "ui.months" must have 12 months`);
-  }
-  for (const key of ["meta", "ui", "title", "contacts"]) {
-    if (data[key] === undefined) fail(`${lang}.json: missing "${key}"`);
-  }
-  const names = Object.keys(data).filter((name) => !NON_SECTIONS.includes(name));
-  if (JSON.stringify(names) !== JSON.stringify(Object.keys(SECTIONS))) {
-    fail(`${lang}.json: sections must match config.sections, in the same order`);
-  }
-  for (const name of names) {
-    const section = data[name];
-    const fixed = SECTIONS[name];
-    if (!sameKeys(section, SECTION_KEYS)) {
-      fail(`${lang}.json: "${name}" must have keys ${SECTION_KEYS.join(", ")}`);
-    }
-    if ((section.items === null) !== (fixed.items === null)) {
-      fail(`${lang}.json: "${name}": items must be null only where it is in config.sections`);
-    }
-    if (section.items === null) continue;
-    if (JSON.stringify(section.items.map((item) => item.id)) !== JSON.stringify(Object.keys(fixed.items))) {
-      fail(`${lang}.json: "${name}": ids must match config.sections, in the same order`);
-    }
-    for (const item of section.items) {
-      const { icons, links } = fixed.items[item.id];
-      if (!sameKeys(item, ITEM_KEYS)) {
-        fail(`${lang}.json: "${name}/${item.id}" must have keys ${ITEM_KEYS.join(", ")}`);
-      }
-      if (icons !== null && (item.subtitle === null || icons.length !== item.subtitle.length)) {
-        fail(`${lang}.json: "${name}/${item.id}": subtitle must have one line per icon in config`);
-      }
-      if ((item.links === null) !== (links === null)) {
-        fail(`${lang}.json: "${name}/${item.id}": links must be null only where it is in config`);
-      }
-      if (links !== null && JSON.stringify(Object.keys(item.links)) !== JSON.stringify(links.map((link) => link.type))) {
-        fail(`${lang}.json: "${name}/${item.id}": links must have the types from config, in the same order`);
-      }
-    }
-  }
-  return data;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, v]) => [key, localize(v, lang, `${where}.${key}`)]),
+  );
 };
 
-const present = (entry) => Object.fromEntries(Object.entries(entry).filter(([, v]) => v != null));
+const validate = () => {
+  for (const [group, keys] of Object.entries(REQUIRED)) {
+    for (const key of keys) {
+      if (config[group]?.[key] === undefined) fail(`${DATA_FILE}: missing "config.${group}.${key}"`);
+    }
+  }
+  if (!Array.isArray(config.title)) fail(`${DATA_FILE}: "config.title" must be an array of lines`);
+  if (!Array.isArray(config.ui.months) || config.ui.months.length !== 12) {
+    fail(`${DATA_FILE}: "config.ui.months" must have 12 months`);
+  }
+  if (!Array.isArray(SECTIONS)) fail(`${DATA_FILE}: "sections" must be an array`);
+  if (new Set(SECTION_IDS).size !== SECTION_IDS.length) fail("duplicate section id");
 
-const resolveContacts = (lang, data) => {
-  const contacts = {};
+  for (const section of SECTIONS) {
+    const where = `sections.${section.id}`;
+    if (!LAYOUTS.includes(section.layout)) fail(`${where}.layout is invalid`);
+    if (section.title === undefined) fail(`${where}: missing title`);
+    const bodyKey = section.layout === "text" ? "text" : "items";
+    if (!sameKeys(section, ["id", "layout", "title", bodyKey])) {
+      fail(`${where} must have keys id, layout, title, ${bodyKey}`);
+    }
+    if (!Array.isArray(section[bodyKey])) fail(`${where}.${bodyKey} must be an array`);
+    if (section.layout === "text") continue;
 
-  for (const [key, entry] of Object.entries(config.contacts)) {
-    contacts[key] = {
-      label: entry.label,
-      url: entry.url,
-      text: entry.text,
-    };
+    const ids = section.items.map((item) => item.id);
+    if (new Set(ids).size !== ids.length) fail(`${where}: duplicate record id`);
+    for (const item of section.items) {
+      const at = `${where}.${item.id}`;
+      if (!sameKeys(item, ITEM_KEYS)) fail(`${at} must have keys ${ITEM_KEYS.join(", ")}`);
+      if (typeof item.cv !== "boolean") fail(`${at}: cv must be true or false`);
+      for (const date of orEmpty(item.date)) {
+        if (!DATE_FORMAT.test(date)) fail(`${at}: date "${date}" is invalid (YYYY-MM)`);
+      }
+      if (item.icons !== null && (item.subtitle === null || item.icons.length !== item.subtitle.length)) {
+        fail(`${at}: subtitle must have one line per icon`);
+      }
+      for (const link of orEmpty(item.links)) {
+        if (!sameKeys(link, LINK_KEYS)) fail(`${at}: each link must have ${LINK_KEYS.join(", ")}`);
+        if (typeof link.cv !== "boolean") fail(`${at}: link "${link.type}": cv must be true or false`);
+        if (link.cv && !link.url) fail(`${at}: link "${link.type}": cv link needs a url`);
+      }
+      if (orEmpty(item.links).filter((link) => link.cv).length > 1) {
+        fail(`${at}: at most one link can have cv: true`);
+      }
+    }
   }
 
+  for (const [page, { pageBreak }] of Object.entries(PAGES)) {
+    if (pageBreak !== null && !SECTION_IDS.includes(pageBreak)) {
+      fail(`pages.${page}.pageBreak "${pageBreak}" is not a section`);
+    }
+  }
+};
+
+validate();
+
+const resolveContacts = (lang, ui) => {
+  const contacts = localize(config.contacts, lang, "config.contacts");
   const other = otherLang(lang);
+
   contacts.website = {
     ...contacts.website,
-    url: `${site.url}${PAGES.site.url[lang]}`,
+    url: `${site.url}${pageUrl("site", lang)}`,
     text: HOST,
   };
   contacts.cv = {
     ...contacts.cv,
-    url: PAGES.cv.url[lang],
-    text: `${HOST}${trimSlash(PAGES.cv.url[site.defaultLang])}`,
+    url: pageUrl("cv", lang),
+    text: `${HOST}${trimSlash(pageUrl("cv", site.defaultLang))}`,
   };
   contacts.translate = {
-    label: data.ui.actions.translate,
-    url: PAGES.site.url[other],
-    text: `${HOST}${trimSlash(PAGES.site.url[other])}`,
+    label: ui.actions.translate,
+    url: pageUrl("site", other),
+    text: `${HOST}${trimSlash(pageUrl("site", other))}`,
     hreflang: other,
   };
-
-  for (const [key, entry] of Object.entries(data.contacts)) {
-    if (!(key in contacts)) fail(`${lang}.json: contact "${key}" not defined in config.contacts`);
-    contacts[key] = { ...contacts[key], ...present(entry) };
-  }
   return contacts;
 };
 
@@ -220,14 +239,14 @@ const joinWith = (items, value) =>
   items.flatMap((item, i) => (i ? [separator(value), item] : [item]));
 
 const ACTIONS = {
-  back: (ctx) => ({ icon: "arrow-left", href: PAGES.site.url[ctx.lang] }),
+  back: (ctx) => ({ icon: "arrow-left", href: pageUrl("site", ctx.lang) }),
   outline: () => ({ tag: "button", icon: "outline", disabled: true, active: "false" }),
   print: () => ({ tag: "button", icon: "print", disabled: true }),
   translate: (ctx) => {
     const other = otherLang(ctx.lang);
     return {
       icon: "translate",
-      href: ctx.cfg.url[other],
+      href: pageUrl(ctx.page, other),
       hreflang: other,
       active: String(ctx.lang === LANGS[1]),
     };
@@ -237,7 +256,7 @@ const ACTIONS = {
 const renderAction = (ctx, action) => {
   const build = ACTIONS[action] ?? fail(`unknown action "${action}"`);
   const { tag = "a", icon: name, href, hreflang, active, disabled } = build(ctx);
-  const label = ctx.data.ui.actions[action] ?? fail(`${ctx.lang}.json: missing ui.actions.${action}`);
+  const label = ctx.data.ui.actions[action] ?? fail(`missing ui.actions.${action}`);
   return h(
     tag,
     {
@@ -261,27 +280,19 @@ const renderToolbar = (ctx) =>
     ...ctx.cfg.actions.map((action) => renderAction(ctx, action)),
   );
 
-const renderNav = (ctx) => {
-  const { nav } = ctx.cfg;
-  return (
-    nav.length > 0 &&
-    h(
-      "nav",
-      { "aria-label": ctx.data.ui.nav },
-      ...nav.map((key, i) => {
-        const section = ctx.data[key] ?? fail(`${ctx.lang}.json: missing section "${key}" (nav)`);
-        return h(
-          "a",
-          {
-            href: key === "summary" ? "#" : `#${key}`,
-            "aria-current": i === 0 && "true",
-          },
-          section.title.toUpperCase(),
-        );
-      }),
-    )
+const renderNav = (ctx) =>
+  ctx.cfg.nav &&
+  h(
+    "nav",
+    { "aria-label": ctx.data.ui.nav },
+    ...shownSections(ctx).map((key, i) =>
+      h(
+        "a",
+        { href: key === "summary" ? "#" : `#${key}`, "aria-current": i === 0 && "true" },
+        ctx.data[key].title.toUpperCase(),
+      ),
+    ),
   );
-};
 
 const renderContact = (ctx, key) => {
   const entry = ctx.contacts[key] ?? fail(`contact "${key}" not defined (${ctx.page}/${ctx.lang})`);
@@ -344,7 +355,7 @@ const renderLink = (ctx, item, title) => {
     {},
     link(
       item.url,
-      { "data-type": item.type, "aria-label": item.url && `${item.text} - ${title}` },
+      { "data-type": item.type, "aria-label": item.url && title && `${item.text} - ${title}` },
       item.text,
     ),
   );
@@ -368,65 +379,70 @@ const renderTags = ({ title, subtitle }) =>
     ),
   );
 
-const renderEntry = (ctx, { title, url, date, subtitle, icons, detail, bullets, links, cvBody }) => {
+const renderEntry = (ctx, { title, url, date, subtitle, icons, detail, bullets, links }) => {
   const dates = orEmpty(date).map((value) => h("span", {}, value));
+  const body = [
+    ...(ctx.cfg.links ? orEmpty(links).map((item) => renderLink(ctx, item, title)) : []),
+    ...orEmpty(bullets).map(renderBullet),
+  ];
 
   return h(
     "article",
     {},
-    h(
-      "div",
-      {},
+    (title || dates.length > 0) &&
       h(
-        "h3",
+        "div",
         {},
-        url && ctx.cfg.linkTitles ? link(url, {}, title) : title,
-        separator(format.separator),
+        title &&
+          h(
+            "h3",
+            {},
+            url && ctx.cfg.linkTitles ? link(url, {}, title) : title,
+            separator(format.separator),
+          ),
+        dates.length > 0 && h("time", {}, ...joinWith(dates, format.dateSeparator)),
       ),
-      h("time", {}, ...joinWith(dates, format.dateSeparator)),
-    ),
     h(
       "p",
       {},
       renderEntities(ctx, subtitle, orEmpty(icons)),
       ...(detail ? [separator(format.separator), h("span", {}, detail)] : []),
     ),
-    (ctx.page !== "cv" || cvBody) &&
-      h(
-        "ul",
-        {},
-        ...orEmpty(links).map((item) => renderLink(ctx, item, title)),
-        ...orEmpty(bullets).map(renderBullet),
-      ),
+    body.length > 0 && h("ul", {}, ...body),
   );
 };
 
 const renderArticle = (ctx, layout, item) =>
   layout === "tags" ? renderTags(item) : renderEntry(ctx, item);
 
-const renderSection = (ctx, { section: key, ids: filter }) => {
-  const section = ctx.data[key] ?? fail(`${ctx.lang}.json: missing section "${key}"`);
+const itemsOf = (ctx, key) => {
+  const items = orEmpty(ctx.data[key].items);
+  return ctx.page === "cv" ? items.filter((item) => item.cv) : items;
+};
 
-  const { title } = section;
-  const paragraphs = orEmpty(section.text);
-  const items = orEmpty(section.items);
-  const idOf = (item) => item.id;
+const isShown = (ctx, key) =>
+  orEmpty(ctx.data[key].text).length > 0 || itemsOf(ctx, key).length > 0;
 
-  for (const id of orEmpty(filter)) {
-    if (!items.some((item) => idOf(item) === id)) {
-      fail(`${ctx.lang}.json: "${key}" non contiene l'elemento "${id}"`);
-    }
-  }
+const shownSections = (ctx) => SECTION_IDS.filter((key) => isShown(ctx, key));
 
-  const isUntitled = ctx.cfg.untitled.includes(key);
-  const visibleItems = filter === null ? items : items.filter((item) => filter.includes(idOf(item)));
+const columnsOf = (ctx) => {
+  const all = SECTION_IDS;
+  const cut = ctx.cfg.pageBreak ? all.indexOf(ctx.cfg.pageBreak) : all.length;
+  const shown = shownSections(ctx);
+  return [
+    shown.filter((key) => all.indexOf(key) < cut),
+    shown.filter((key) => all.indexOf(key) >= cut),
+  ].filter((column) => column.length > 0);
+};
 
+const renderSection = (ctx, key) => {
+  const { title, layout, text } = ctx.data[key];
   return h(
     "section",
-    { id: key, "aria-label": isUntitled ? title : undefined },
-    !isUntitled && h("h2", {}, icon(ctx, "sections", key), title),
-    ...paragraphs.map((paragraph) => h("p", {}, paragraph)),
-    ...visibleItems.map((item) => renderArticle(ctx, section.layout, item)),
+    { id: key, "aria-label": ctx.cfg.untitled.includes(key) ? title : undefined },
+    !ctx.cfg.untitled.includes(key) && h("h2", {}, icon(ctx, "sections", key), title),
+    ...orEmpty(text).map((paragraph) => h("p", {}, paragraph)),
+    ...itemsOf(ctx, key).map((item) => renderArticle(ctx, layout, item)),
   );
 };
 
@@ -460,7 +476,7 @@ const renderFooter = (ctx) => {
 
 const renderPage = (ctx) => {
   const { cfg } = ctx;
-  const columns = cfg.columns.map((keys) => keys.map((key) => renderSection(ctx, key)));
+  const columns = columnsOf(ctx).map((keys) => keys.map((key) => renderSection(ctx, key)));
 
   const contents = columns.map((sections, i) =>
     h(
@@ -501,7 +517,7 @@ const personSchema = (ctx) => {
 
   const skill = data.skills.items.find((item) => item.id === person.knowsAboutSkill);
   if (!skill) {
-    fail(`${lang}.json: skills non contiene "${person.knowsAboutSkill}" (person.knowsAboutSkill)`);
+    fail(`skills has no record "${person.knowsAboutSkill}" (person.knowsAboutSkill)`);
   }
 
   const university = (entry) => ({ "@type": "CollegeOrUniversity", ...entry });
@@ -510,7 +526,7 @@ const personSchema = (ctx) => {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: site.name,
-    url: `${site.url}${PAGES.site.url[lang]}`,
+    url: `${site.url}${pageUrl("site", lang)}`,
     jobTitle: data.meta.jobTitle,
     affiliation: university(person.affiliation),
     alumniOf: person.alumniOf.map(university),
@@ -547,13 +563,16 @@ const INDENT = "        ";
 const renderDocument = (ctx, main) => {
   const { page, lang, cfg } = ctx;
   const meta = metaFor(ctx.data, lang);
-  const canonical = `${site.url}${cfg.url[lang]}`;
+  const canonical = `${site.url}${pageUrl(page, lang)}`;
   const pageTitle = fill(cfg.title, meta.vars);
   const favicon = `${site.assets}/icons/favicon`;
 
   const alternates =
     INDEXED.length > 1
-      ? [...INDEXED.map((code) => [code, cfg.url[code]]), ["x-default", cfg.url[site.defaultLang]]]
+      ? [
+          ...INDEXED.map((code) => [code, pageUrl(page, code)]),
+          ["x-default", pageUrl(page, site.defaultLang)],
+        ]
           .map(
             ([code, url]) =>
               `\n${INDENT}<link rel="alternate" hreflang="${code}" href="${site.url}${url}" />`,
@@ -582,7 +601,7 @@ const renderDocument = (ctx, main) => {
     )
     .join(`\n${INDENT}`);
 
-  const schema = cfg.jsonld ? `\n${INDENT}${jsonLd(ctx, canonical, meta.title, INDENT)}\n` : "";
+  const schema = `\n${INDENT}${jsonLd(ctx, canonical, meta.title, INDENT)}\n`;
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -654,77 +673,41 @@ ${schema}
 `;
 };
 
-const rawByLang = Object.fromEntries(LANGS.map((lang) => [lang, loadData(lang)]));
-
-const sameShape = (a, b, where) => {
-  if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) fail(`${where}: different length across languages`);
-    a.forEach((value, i) => sameShape(value, b[i], `${where}[${i}]`));
-  } else if (a && b && typeof a === "object" && typeof b === "object") {
-    if (JSON.stringify(Object.keys(a)) !== JSON.stringify(Object.keys(b))) {
-      fail(`${where}: different keys or key order across languages`);
-    }
-    for (const key of Object.keys(a)) sameShape(a[key], b[key], `${where}.${key}`);
-  } else if ((a == null) !== (b == null)) {
-    fail(`${where}: null in only one language`);
-  }
-};
-
-{
-  const [first, ...rest] = LANGS.map((lang) => rawByLang[lang]);
-  for (const other of rest) sameShape(first, other, "en/it");
-}
-
 const formatDate = (months, date) => {
   const [year, month] = date.split("-");
   return `${months[Number(month) - 1]} ${year}`;
 };
 
-const compose = (data) => {
-  const composed = {};
-  for (const [name, value] of Object.entries(data)) {
-    if (NON_SECTIONS.includes(name)) {
-      composed[name] = value;
-      continue;
-    }
-    const fixed = SECTIONS[name];
-    composed[name] = {
-      title: value.title,
-      layout: fixed.layout,
-      text: value.text,
+const compose = (lang) => {
+  const { meta, title, ui } = localize({ meta: config.meta, title: config.title, ui: config.ui }, lang, "config");
+  const data = { meta, title, ui };
+  for (const section of SECTIONS) {
+    const sec = localize(section, lang, `sections.${section.id}`);
+    data[section.id] = {
+      title: sec.title,
+      layout: sec.layout,
+      text: sec.text ?? null,
       items:
-        value.items === null
-          ? null
-          : value.items.map((item) => {
-              const { url, date, icons, links, cvBody } = fixed.items[item.id];
-              return {
-                id: item.id,
-                title: item.title,
-                url,
-                date: date === null ? null : date.map((value) => formatDate(data.ui.months, value)),
-                subtitle: item.subtitle,
-                icons,
-                detail: item.detail,
-                bullets: item.bullets,
-                cvBody,
-                links:
-                  links === null
-                    ? null
-                    : links.map((link) => ({ ...link, text: item.links[link.type] })),
-              };
-            }),
+        sec.items?.map((item) => {
+          const titleLink = orEmpty(item.links).find((link) => link.cv);
+          return {
+            ...item,
+            url: titleLink?.url ?? null,
+            date: item.date === null ? null : item.date.map((value) => formatDate(ui.months, value)),
+          };
+        }) ?? null,
     };
   }
-  return composed;
+  return data;
 };
 
-const dataByLang = Object.fromEntries(LANGS.map((lang) => [lang, compose(rawByLang[lang])]));
+const dataByLang = Object.fromEntries(LANGS.map((lang) => [lang, compose(lang)]));
 
 for (const [page, cfg] of Object.entries(PAGES)) {
   for (const lang of LANGS) {
-    const url = cfg.url[lang] ?? fail(`pages.${page}.url.${lang} is missing`);
+    const url = pageUrl(page, lang);
     const data = dataByLang[lang];
-    const ctx = { page, lang, cfg, data, contacts: resolveContacts(lang, data) };
+    const ctx = { page, lang, cfg, data, contacts: resolveContacts(lang, data.ui) };
 
     const file = `${url.replace(/^\//, "")}index.html`;
     const target = path.join(ROOT, ...file.split("/"));

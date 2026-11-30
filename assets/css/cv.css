@@ -124,10 +124,6 @@ main article:not([data-skills]) p > [data-separator] {
     font-weight: var(--weight-regular);
 }
 
-article li:has(a) {
-    display: none;
-}
-
 article p,
 article li {
     word-break: keep-all;
