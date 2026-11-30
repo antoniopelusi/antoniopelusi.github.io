@@ -458,7 +458,7 @@
           "id": "sage",
           "cv": true,
           "date": ["2026-11"],
-          "icons": null,
+          "icons": ["sage"],
           "title": "SAGE",
           "subtitle": [
             {
@@ -492,7 +492,7 @@
           "id": "chesslm",
           "cv": true,
           "date": ["2026-06"],
-          "icons": null,
+          "icons": ["chesslm"],
           "title": "chesSLM",
           "subtitle": [
             {
