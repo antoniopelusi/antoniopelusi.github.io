@@ -137,8 +137,8 @@
       "title": {"en": "Summary", "it": "Profilo"},
       "text": [
         {
-          "en": "Research focused on differential privacy and parameter-efficient fine-tuning of LLMs, with papers on tabular data synthesis, memorization risks, and explainable governance of synthetic health data.",
-          "it": "Attività di ricerca focalizzata su differential privacy e parameter-efficient fine-tuning di LLM, con pubblicazioni su generazione di dati tabulari sintetici, rischi di memorizzazione ed explainable governance di dati sanitari sintetici."
+          "en": "PhD student researching differential privacy, parameter-efficient fine-tuning of LLMs and synthetic tabular data generation.",
+          "it": "Dottorando con ricerca su differential privacy, parameter-efficient fine-tuning di LLM e generazione di dati tabulari sintetici."
         },
         {
           "en": "Engineering experience in Python and C, covering ML pipelines, evaluation frameworks, and high-throughput data platforms.",
@@ -175,8 +175,8 @@
               "it": "Ricerca sul privacy-preserving fine-tuning di LLM locali per la generazione di dati tabulari sintetici."
             },
             {
-              "en": "Investigated quantum entropy noise sources in differential privacy mechanisms, characterizing theoretical privacy budgets and empirical protection.",
-              "it": "Studio di sorgenti di entropia quantistica in meccanismi di differential privacy, caratterizzando budget di privacy teorici e protezione empirica."
+              "en": "Investigated quantum entropy noise sources for differential privacy, characterizing theoretical budgets and empirical protection.",
+              "it": "Studio di sorgenti di entropia quantistica per la differential privacy, caratterizzando budget teorici e protezione empirica."
             }
           ],
           "links": [
@@ -204,8 +204,8 @@
           "detail": {"en": "Grade: 110/110", "it": "Voto: 110/110"},
           "bullets": [
             {
-              "en": "Specialized in Machine Learning, Cryptography, and Distributed Systems. Completed a thesis on differential privacy for tabular data sharing.",
-              "it": "Specializzazione in Machine Learning, Crittografia e Sistemi Distribuiti. Realizzazione di una tesi su differential privacy per la condivisione di dati tabulari."
+              "en": "Specialized in Machine Learning, Data Analysis, and Cryptography. Thesis on differential privacy for data sharing.",
+              "it": "Specializzazione in Machine Learning, Analisi dei Dati e Crittografia. Tesi su differential privacy per la condivisione di dati."
             }
           ],
           "links": [
@@ -234,11 +234,11 @@
             },
             {"en": "CERN (Geneva, Switzerland)", "it": "CERN (Ginevra, Svizzera)"}
           ],
-          "detail": {"en": "Grade: 30/30 with Honors", "it": "Voto: 30/30 con lode"},
+          "detail": {"en": "Grade: 30/30", "it": "Voto: 30/30"},
           "bullets": [
             {
-              "en": "Prototyped emerging technology solutions via Design Thinking within the Horizon 2020-funded EU ATTRACT framework.",
-              "it": "Prototipazione di soluzioni tecnologiche emergenti tramite Design Thinking nel framework europeo ATTRACT, finanziato da Horizon 2020."
+              "en": "Prototyped emerging technology solutions via Design Thinking within the EU ATTRACT framework (Horizon 2020).",
+              "it": "Prototipazione di soluzioni tecnologiche emergenti con Design Thinking nel framework europeo ATTRACT (Horizon 2020)."
             }
           ],
           "links": null
@@ -247,20 +247,19 @@
           "id": "unimore-bachelor",
           "cv": true,
           "date": ["2018-09", "2022-04"],
-          "icons": ["unimore", "liferay"],
+          "icons": ["unimore"],
           "title": {"en": "Bachelor's Degree in Computer Science", "it": "Laurea Triennale in Informatica"},
           "subtitle": [
             {
               "en": "University of Modena and Reggio Emilia (Modena, Italy)",
               "it": "Università di Modena e Reggio Emilia (Modena, Italia)"
-            },
-            {"en": "Liferay (Remote)", "it": "Liferay (Remoto)"}
+            }
           ],
           "detail": null,
           "bullets": [
             {
-              "en": "Studied algorithms, computational complexity, software engineering, and mathematics. Completed an internship at Liferay developing Stripe payment modules in Java.",
-              "it": "Studio di algoritmi, complessità computazionale, ingegneria del software e matematica. Tirocinio presso Liferay per lo sviluppo di moduli di pagamento Stripe in Java."
+              "en": "Studied algorithms, computational complexity, distributed systems, software engineering, and mathematics.",
+              "it": "Studio di algoritmi, complessità computazionale, sistemi distribuiti, ingegneria del software e matematica."
             }
           ],
           "links": null
@@ -282,8 +281,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Extended the doctoral research to foundation models for synthetic tabular data generation in enterprise environments.",
-              "it": "Estensione della ricerca dottorale ai foundation model per la generazione di dati tabulari sintetici in contesti enterprise."
+              "en": "Scaled differentially private fine-tuning with LoRA and Opacus from locally deployable language models to foundation models, generating synthetic tabular data for enterprise environments.",
+              "it": "Estensione del fine-tuning differentially private con LoRA e Opacus dai language model locali ai foundation model, per la generazione di dati tabulari sintetici in contesti enterprise."
             }
           ],
           "links": null
@@ -298,12 +297,16 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Built an Entropy-as-a-Service platform in C compliant with the Palo Alto Networks QRNG API, streaming quantum random bits at 1 Gbit/s.",
-              "it": "Realizzazione di una piattaforma Entropy-as-a-Service in C, conforme all'API QRNG di Palo Alto Networks, per lo streaming di bit quantistici a 1 Gbit/s."
+              "en": "Used the platform's quantum entropy stream as the noise source of differential privacy mechanisms, validating the measured protection against the expected privacy guarantees.",
+              "it": "Impiego del flusso di entropia quantistica della piattaforma come sorgente di rumore di meccanismi di differential privacy, validando la protezione misurata rispetto alle garanzie di privacy attese."
             },
             {
-              "en": "Developed a full-stack Django management interface for the 64x Multi-Generator Board, covering hardware-software communication and session authentication.",
-              "it": "Sviluppo di un'interfaccia di gestione full-stack in Django per la 64x Multi-Generator Board, con comunicazione hardware-software e autenticazione delle sessioni."
+              "en": "Built a C Entropy-as-a-Service platform with the Palo Alto Networks QRNG API, streaming quantum bits at 1 Gbit/s.",
+              "it": "Realizzazione in C di una piattaforma Entropy-as-a-Service con API QRNG di Palo Alto Networks e streaming quantistico a 1 Gbit/s."
+            },
+            {
+              "en": "Developed a full-stack Django interface for the 64x Multi-Generator Board, with hardware communication and authentication.",
+              "it": "Sviluppo di un'interfaccia full-stack in Django per la 64x Multi-Generator Board, con comunicazione hardware e autenticazione."
             }
           ],
           "links": null
@@ -413,8 +416,8 @@
           "detail": {"en": "PRO-VE 2026, Padua, Italy", "it": "PRO-VE 2026, Padova, Italia"},
           "bullets": [
             {
-              "en": "Proposed a role-aware explainable AI framework mapping privacy and fidelity metrics of synthetic health data to stakeholder requirements under GDPR and the EU AI Act.",
-              "it": "Proposta di un framework role-aware di explainable AI che mappa metriche di privacy e fedeltà dei dati sanitari sintetici sui requisiti degli stakeholder secondo GDPR e EU AI Act."
+              "en": "Proposed a role-aware explainable AI framework mapping privacy and fidelity to stakeholder requirements (GDPR, AI Act).",
+              "it": "Proposta di un framework role-aware di explainable AI che mappa privacy e fedeltà sui requisiti degli stakeholder (GDPR, AI Act)."
             }
           ],
           "links": [
@@ -466,8 +469,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Built a pipeline that fine-tunes small language models with LoRA and Opacus on tabular data and validates the synthetic output end to end, retaining up to 96.5% of real-data utility.",
-              "it": "Realizzazione di una pipeline che esegue il fine-tuning di small language model con LoRA e Opacus su dati tabulari e valida end to end i dati sintetici generati, mantenendo fino al 96,5% dell'utilità dei dati reali."
+              "en": "Built an end-to-end pipeline that generates and validates synthetic tabular data, retaining up to 96.5% of real-data utility by differentially private fine-tuning of small language models with LoRA and Opacus.",
+              "it": "Realizzazione di una pipeline end to end che genera e valida dati tabulari sintetici, mantenendo fino al 96,5% dell'utilità dei dati reali tramite fine-tuning differentially private di small language model con LoRA e Opacus."
             }
           ],
           "links": [
@@ -500,8 +503,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Engineered a ~100M-parameter Transformer from scratch in PyTorch (Pre-LN, RoPE, FlashAttention) with a two-stage curriculum, released as a UCI chess engine rated ~1650 Elo.",
-              "it": "Realizzazione da zero in PyTorch di un Transformer da ~100M di parametri (Pre-LN, RoPE, FlashAttention) con curriculum a due stadi, rilasciato come motore scacchistico UCI da ~1650 Elo."
+              "en": "Engineered a ~100M-parameter Transformer from scratch in PyTorch (Pre-LN, RoPE, FlashAttention) with a two-stage curriculum, released as a UCI chess engine rated ~1650 Elo against Stockfish.",
+              "it": "Realizzazione da zero in PyTorch di un Transformer da ~100M di parametri (Pre-LN, RoPE, FlashAttention) con curriculum a due stadi, rilasciato come motore scacchistico UCI da ~1650 Elo contro Stockfish."
             }
           ],
           "links": [
@@ -602,8 +605,8 @@
             "Differential Privacy",
             "Synthetic Data Generation",
             "LLM Fine-Tuning",
-            "Membership Inference",
-            "Explainable AI"
+            "Deep Learning",
+            "Data Analysis"
           ],
           "detail": null,
           "bullets": null,
