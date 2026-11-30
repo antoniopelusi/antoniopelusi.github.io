@@ -413,7 +413,7 @@
               "it": "S. Braghin (IBM Research, Dublino, Irlanda)"
             }
           ],
-          "detail": {"en": "PRO-VE 2026, Padua, Italy", "it": "PRO-VE 2026, Padova, Italia"},
+          "detail": {"en": "PRO-VE 2026, Padua, Italy (Springer)", "it": "PRO-VE 2026, Padova, Italia (Springer)"},
           "bullets": [
             {
               "en": "Proposed a role-aware explainable AI framework mapping privacy and fidelity to stakeholder requirements (GDPR, AI Act).",
