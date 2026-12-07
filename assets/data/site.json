@@ -469,8 +469,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Built an end-to-end pipeline that generates and validates synthetic tabular data, retaining up to 96.5% of real-data utility by differentially private fine-tuning of small language models with LoRA and Opacus.",
-              "it": "Realizzazione di una pipeline end to end che genera e valida dati tabulari sintetici, mantenendo fino al 96,5% dell'utilità dei dati reali tramite fine-tuning differentially private di small language model con LoRA e Opacus."
+              "en": "Built an end-to-end pipeline that generates and validates synthetic tabular data, retaining up to 96.7% of real-data utility by differentially private fine-tuning of small language models with LoRA and Opacus.",
+              "it": "Realizzazione di una pipeline end to end che genera e valida dati tabulari sintetici, mantenendo fino al 7% dell'utilità dei dati reali tramite fine-tuning differentially private di small language model con LoRA e Opacus."
             }
           ],
           "links": [
