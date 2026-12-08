@@ -503,8 +503,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Engineered a ~100M-parameter Transformer from scratch in PyTorch (Pre-LN, RoPE, FlashAttention) with a two-stage curriculum, released as a UCI chess engine rated ~1650 Elo against Stockfish.",
-              "it": "Realizzazione da zero in PyTorch di un Transformer da ~100M di parametri (Pre-LN, RoPE, FlashAttention) con curriculum a due stadi, rilasciato come motore scacchistico UCI da ~1650 Elo contro Stockfish."
+              "en": "Built a ~100M-parameter chess Transformer from scratch in PyTorch (Pre-LN, RoPE) with a two-stage curriculum, released as a UCI engine rated ~1650 Elo against Stockfish 19 at UCI_Elo 1650, fixed depth 12.",
+              "it": "Costruzione da zero in PyTorch di un Transformer scacchistico da ~100M di parametri (Pre-LN, RoPE) con curriculum a due stadi, rilasciato come motore UCI con un rating di ~1650 Elo contro Stockfish 19 a UCI_Elo 1650, profondità fissa 12."
             }
           ],
           "links": [
