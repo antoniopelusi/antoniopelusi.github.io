@@ -470,7 +470,7 @@
           "bullets": [
             {
               "en": "Built an end-to-end pipeline that generates and validates synthetic tabular data, retaining up to 96.7% of real-data utility by differentially private fine-tuning of small language models with LoRA and Opacus.",
-              "it": "Realizzazione di una pipeline end to end che genera e valida dati tabulari sintetici, mantenendo fino al 7% dell'utilità dei dati reali tramite fine-tuning differentially private di small language model con LoRA e Opacus."
+              "it": "Realizzazione di una pipeline end-to-end che genera e valida dati tabulari sintetici, mantenendo fino al 96,7% dell'utilità dei dati reali tramite fine-tuning differentially private di small language model con LoRA e Opacus."
             }
           ],
           "links": [
@@ -503,8 +503,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Built a ~100M-parameter chess Transformer from scratch in PyTorch (Pre-LN, RoPE) with a two-stage curriculum, released as a UCI engine rated ~1650 Elo against Stockfish 19 at UCI_Elo 1650, fixed depth 12.",
-              "it": "Costruzione da zero in PyTorch di un Transformer scacchistico da ~100M di parametri (Pre-LN, RoPE) con curriculum a due stadi, rilasciato come motore UCI con un rating di ~1650 Elo contro Stockfish 19 a UCI_Elo 1650, profondità fissa 12."
+              "en": "Built a ~100M-parameter chess Transformer in PyTorch (Pre-LN, RoPE) with a two-stage curriculum, released as a UCI engine rated ~1800 Elo with search assist (~1500 without) vs Stockfish 19 (UCI_Elo 1800).",
+              "it": "Realizzazione in PyTorch di un Transformer scacchistico da ~100M di parametri (Pre-LN, RoPE) con curriculum a due stadi, rilasciato come motore UCI da ~1800 Elo con ricerca (~1500 senza) contro Stockfish 19 (UCI_Elo 1800)."
             }
           ],
           "links": [
