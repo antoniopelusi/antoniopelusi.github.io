@@ -489,11 +489,11 @@
           ]
         },
         {
-          "id": "chesslm",
+          "id": "plygpt",
           "cv": true,
           "date": ["2026-06"],
-          "icons": ["chesslm"],
-          "title": "chesSLM",
+          "icons": ["plygpt"],
+          "title": "PlyGPT",
           "subtitle": [
             {
               "en": "Decoder-only language model trained on chess games",
@@ -510,19 +510,19 @@
           "links": [
             {
               "type": "model",
-              "url": "https://huggingface.co/antoniopelusi/chesslm",
+              "url": "https://huggingface.co/antoniopelusi/plygpt",
               "cv": false,
               "text": {"en": "View model", "it": "Vedi modello"}
             },
             {
               "type": "dataset",
-              "url": "https://huggingface.co/datasets/antoniopelusi/chesslm-dataset",
+              "url": "https://huggingface.co/datasets/antoniopelusi/plygpt-dataset",
               "cv": false,
               "text": {"en": "View dataset", "it": "Vedi dataset"}
             },
             {
               "type": "repository",
-              "url": "https://github.com/antoniopelusi/chesslm",
+              "url": "https://github.com/antoniopelusi/plygpt",
               "cv": true,
               "text": {"en": "View repository", "it": "Vedi repository"}
             }
