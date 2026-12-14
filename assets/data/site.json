@@ -455,37 +455,9 @@
       "title": {"en": "Selected Projects", "it": "Progetti selezionati"},
       "items": [
         {
-          "id": "neurino",
-          "cv": true,
-          "date": ["2027-01"],
-          "icons": ["neurino"],
-          "title": "Neurino",
-          "subtitle": [
-            {
-              "en": "Neural network library from scratch in pure C with zero runtime dependencies",
-              "it": "Libreria di reti neurali da zero in puro C senza dipendenze di runtime"
-            }
-          ],
-          "detail": null,
-          "bullets": [
-            {
-              "en": "Built a neural network library from scratch in pure C11 with zero runtime dependencies, implementing 2D tensors, dense layers, backpropagation, and Adam/SGD optimizers for classification and regression.",
-              "it": "Realizzazione da zero di una libreria di reti neurali in puro C11 senza dipendenze di runtime, con tensori 2D, layer densi, backpropagation e ottimizzatori Adam/SGD per compiti di classificazione e regressione."
-            }
-          ],
-          "links": [
-            {
-              "type": "repository",
-              "url": "https://github.com/antoniopelusi/neurino",
-              "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
-            }
-          ]
-        },
-        {
           "id": "sage",
           "cv": true,
-          "date": ["2026-11"],
+          "date": null,
           "icons": ["sage"],
           "title": "SAGE",
           "subtitle": [
@@ -519,7 +491,7 @@
         {
           "id": "plygpt",
           "cv": true,
-          "date": ["2026-05"],
+          "date": null,
           "icons": ["plygpt"],
           "title": "PlyGPT",
           "subtitle": [
@@ -551,6 +523,34 @@
             {
               "type": "repository",
               "url": "https://github.com/antoniopelusi/plygpt",
+              "cv": true,
+              "text": {"en": "View repository", "it": "Vedi repository"}
+            }
+          ]
+        },
+        {
+          "id": "neurino",
+          "cv": true,
+          "date": null,
+          "icons": ["neurino"],
+          "title": "Neurino",
+          "subtitle": [
+            {
+              "en": "Neural network library from scratch in pure C with zero runtime dependencies",
+              "it": "Libreria di reti neurali da zero in puro C senza dipendenze di runtime"
+            }
+          ],
+          "detail": null,
+          "bullets": [
+            {
+              "en": "Built a neural network library from scratch in pure C11 with zero runtime dependencies, implementing 2D tensors, dense layers, backpropagation, and Adam/SGD optimizers for classification and regression.",
+              "it": "Realizzazione da zero di una libreria di reti neurali in puro C11 senza dipendenze di runtime, con tensori 2D, layer densi, backpropagation e ottimizzatori Adam/SGD per compiti di classificazione e regressione."
+            }
+          ],
+          "links": [
+            {
+              "type": "repository",
+              "url": "https://github.com/antoniopelusi/neurino",
               "cv": true,
               "text": {"en": "View repository", "it": "Vedi repository"}
             }
