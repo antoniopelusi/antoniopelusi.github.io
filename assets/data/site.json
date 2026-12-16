@@ -489,46 +489,6 @@
           ]
         },
         {
-          "id": "plygpt",
-          "cv": true,
-          "date": null,
-          "icons": ["plygpt"],
-          "title": "PlyGPT",
-          "subtitle": [
-            {
-              "en": "Decoder-only language model trained on chess games",
-              "it": "Language model decoder-only addestrato su partite di scacchi"
-            }
-          ],
-          "detail": null,
-          "bullets": [
-            {
-              "en": "Built a ~100M-parameter chess Transformer in PyTorch (Pre-LN, RoPE) with a two-stage curriculum, released as a UCI engine rated ~1800 Elo with search assist (~1500 without) vs Stockfish 19 (UCI_Elo 1800).",
-              "it": "Realizzazione in PyTorch di un Transformer scacchistico da ~100M di parametri (Pre-LN, RoPE) con curriculum a due stadi, rilasciato come motore UCI da ~1800 Elo con ricerca (~1500 senza) contro Stockfish 19 (UCI_Elo 1800)."
-            }
-          ],
-          "links": [
-            {
-              "type": "model",
-              "url": "https://huggingface.co/antoniopelusi/plygpt",
-              "cv": false,
-              "text": {"en": "View model", "it": "Vedi modello"}
-            },
-            {
-              "type": "dataset",
-              "url": "https://huggingface.co/datasets/antoniopelusi/plygpt-dataset",
-              "cv": false,
-              "text": {"en": "View dataset", "it": "Vedi dataset"}
-            },
-            {
-              "type": "repository",
-              "url": "https://github.com/antoniopelusi/plygpt",
-              "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
-            }
-          ]
-        },
-        {
           "id": "neurino",
           "cv": true,
           "date": null,
