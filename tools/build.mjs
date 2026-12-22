@@ -48,7 +48,6 @@ const PAGES = {
     contacts: [
       ["translate", "cv", "email", "linkedin", "scholar", "orcid", "github", "huggingface"],
     ],
-    pageBreak: null,
   },
   cv: {
     title: "CV_{nameFile}_{lang}",
@@ -66,7 +65,6 @@ const PAGES = {
       ["website", "github", "linkedin"],
       ["scholar", "orcid"],
     ],
-    pageBreak: "awards",
   },
 };
 
@@ -165,9 +163,16 @@ const validate = () => {
     }
   }
 
-  for (const [page, { pageBreak }] of Object.entries(PAGES)) {
-    if (pageBreak !== null && !SECTION_IDS.includes(pageBreak)) {
-      fail(`pages.${page}.pageBreak "${pageBreak}" is not a section`);
+  // Each entry of pageBreaks starts a new page: a section id, or "section.record".
+  const breaks = config.pages?.cv?.pageBreaks;
+  if (!Array.isArray(breaks)) fail(`${DATA_FILE}: "config.pages.cv.pageBreaks" must be an array`);
+  for (const entry of breaks) {
+    const [key, id, ...rest] = String(entry).split(".");
+    const section = SECTIONS.find((candidate) => candidate.id === key);
+    const items = (section?.items ?? []).filter((item) => item.cv);
+    const inCv = (section?.text?.length ?? 0) > 0 || items.length > 0;
+    if (rest.length > 0 || !inCv || (id !== undefined && !items.some((item) => item.id === id))) {
+      fail(`config.pages.cv.pageBreaks: "${entry}" is not a section or record of the CV`);
     }
   }
 };
@@ -425,24 +430,37 @@ const isShown = (ctx, key) =>
 
 const shownSections = (ctx) => SECTION_IDS.filter((key) => isShown(ctx, key));
 
+// Splits the sections into pages, one more for each break declared for this page.
 const columnsOf = (ctx) => {
-  const all = SECTION_IDS;
-  const cut = ctx.cfg.pageBreak ? all.indexOf(ctx.cfg.pageBreak) : all.length;
-  const shown = shownSections(ctx);
-  return [
-    shown.filter((key) => all.indexOf(key) < cut),
-    shown.filter((key) => all.indexOf(key) >= cut),
-  ].filter((column) => column.length > 0);
+  const breaks = new Set(config.pages[ctx.page]?.pageBreaks);
+  const columns = [[]];
+  for (const key of shownSections(ctx)) {
+    const items = itemsOf(ctx, key);
+    // A break before the first record moves the section title too.
+    if (breaks.has(key) || breaks.has(`${key}.${items[0]?.id}`)) columns.push([]);
+    let part = { key, items: [], page: 0 };
+    columns.at(-1).push(part);
+    items.forEach((item, i) => {
+      if (i > 0 && breaks.has(`${key}.${item.id}`)) {
+        part = { key, items: [], page: part.page + 1 };
+        columns.push([part]);
+      }
+      part.items.push(item);
+    });
+  }
+  return columns.filter((column) => column.length > 0);
 };
 
-const renderSection = (ctx, key) => {
+const renderSection = (ctx, { key, items, page }) => {
   const { title, layout, text } = ctx.data[key];
+  // A split section keeps its title on its first page only.
+  const heading = page === 0 && !ctx.cfg.untitled.includes(key);
   return h(
     "section",
-    { id: key, "aria-label": ctx.cfg.untitled.includes(key) ? title : undefined },
-    !ctx.cfg.untitled.includes(key) && h("h2", {}, icon(ctx, "sections", key), title),
+    { id: page === 0 ? key : `${key}-${page}`, "aria-label": heading ? undefined : title },
+    heading && h("h2", {}, icon(ctx, "sections", key), title),
     ...orEmpty(text).map((paragraph) => h("p", {}, paragraph)),
-    ...itemsOf(ctx, key).map((item) => renderArticle(ctx, layout, item)),
+    ...items.map((item) => renderArticle(ctx, layout, item)),
   );
 };
 
@@ -476,7 +494,7 @@ const renderFooter = (ctx) => {
 
 const renderPage = (ctx) => {
   const { cfg } = ctx;
-  const columns = columnsOf(ctx).map((keys) => keys.map((key) => renderSection(ctx, key)));
+  const columns = columnsOf(ctx).map((parts) => parts.map((part) => renderSection(ctx, part)));
 
   const contents = columns.map((sections, i) =>
     h(

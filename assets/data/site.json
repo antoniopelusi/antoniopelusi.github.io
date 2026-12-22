@@ -41,6 +41,9 @@
       "typography": {"name": "Roboto", "url": "https://fonts.google.com/specimen/Roboto"},
       "sourceName": "GitHub"
     },
+    "pages": {
+      "cv": {"pageBreaks": ["projects.neurino"]}
+    },
     "contacts": {
       "website": {"label": "Web", "url": null, "text": null},
       "cv": {"label": "CV", "url": null, "text": null},
@@ -496,15 +499,15 @@
           "title": "PlyGPT",
           "subtitle": [
             {
-              "en": "Decoder-only language model trained on chess games",
-              "it": "Language model decoder-only addestrato su partite di scacchi"
+              "en": "Chess engine based on a decoder-only language model",
+              "it": "Motore scacchistico basato su un language model decoder-only"
             }
           ],
           "detail": null,
           "bullets": [
             {
-              "en": "Built a ~100M-parameter chess Transformer in PyTorch (Pre-LN, RoPE) with a two-stage curriculum, released as a UCI engine rated ~1800 Elo with search assist (~1500 without) vs Stockfish 19 (UCI_Elo 1800).",
-              "it": "Realizzazione in PyTorch di un Transformer scacchistico da ~100M di parametri (Pre-LN, RoPE) con curriculum a due stadi, rilasciato come motore UCI da ~1800 Elo con ricerca (~1500 senza) contro Stockfish 19 (UCI_Elo 1800)."
+              "en": "Trained a ~100M-parameter Transformer from scratch on 14M chess games, reaching ~1500 Elo against Stockfish 19 with the model alone and ~1800 with a material-only search assist.",
+              "it": "Addestramento da zero di un Transformer da ~100M di parametri su 14M di partite di scacchi, raggiungendo ~1500 Elo contro Stockfish 19 con il solo modello e ~1800 con una ricerca di supporto sul materiale."
             }
           ],
           "links": [
@@ -523,6 +526,46 @@
             {
               "type": "repository",
               "url": "https://github.com/antoniopelusi/plygpt",
+              "cv": true,
+              "text": {"en": "View repository", "it": "Vedi repository"}
+            }
+          ]
+        },
+        {
+          "id": "quark",
+          "cv": true,
+          "date": null,
+          "icons": ["quark"],
+          "title": "Quark",
+          "subtitle": [
+            {
+              "en": "A chat model in just 224 MB",
+              "it": "Un modello di chat in soli 224 MB"
+            }
+          ],
+          "detail": null,
+          "bullets": [
+            {
+              "en": "Built from scratch on a 4.6B-token corpus curated from 7 public sources, with its own BPE tokenizer, and released in GGUF to run locally with Ollama and llama.cpp.",
+              "it": "Realizzato da zero su un corpus da 4,6 miliardi di token curato da 7 fonti pubbliche, con tokenizer BPE proprio, e rilasciato in GGUF per l'esecuzione locale con Ollama e llama.cpp."
+            }
+          ],
+          "links": [
+            {
+              "type": "model",
+              "url": "https://huggingface.co/antoniopelusi/quark",
+              "cv": false,
+              "text": {"en": "View model", "it": "Vedi modello"}
+            },
+            {
+              "type": "dataset",
+              "url": "https://huggingface.co/datasets/antoniopelusi/quark-dataset",
+              "cv": false,
+              "text": {"en": "View dataset", "it": "Vedi dataset"}
+            },
+            {
+              "type": "repository",
+              "url": "https://github.com/antoniopelusi/quark",
               "cv": true,
               "text": {"en": "View repository", "it": "Vedi repository"}
             }

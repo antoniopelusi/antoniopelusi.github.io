@@ -129,6 +129,15 @@ article li {
     word-break: keep-all;
 }
 
+/* The bullet is a column of its own, so wrapped lines align with the text. */
+article li {
+    display: flex;
+}
+
+article li [data-bullet] {
+    white-space: pre;
+}
+
 nav[data-tools] {
     display: flex;
     align-items: center;
