@@ -42,7 +42,7 @@
       "sourceName": "GitHub"
     },
     "pages": {
-      "cv": {"pageBreaks": ["projects.neurino"]}
+      "cv": {"pageBreaks": ["projects.cnapse"]}
     },
     "contacts": {
       "website": {"label": "Web", "url": null, "text": null},
@@ -572,11 +572,11 @@
           ]
         },
         {
-          "id": "neurino",
+          "id": "cnapse",
           "cv": true,
           "date": null,
-          "icons": ["neurino"],
-          "title": "Neurino",
+          "icons": ["cnapse"],
+          "title": "Cnapse",
           "subtitle": [
             {
               "en": "Neural network library from scratch in pure C with zero runtime dependencies",
@@ -593,7 +593,7 @@
           "links": [
             {
               "type": "repository",
-              "url": "https://github.com/antoniopelusi/neurino",
+              "url": "https://github.com/antoniopelusi/cnapse",
               "cv": true,
               "text": {"en": "View repository", "it": "Vedi repository"}
             }

@@ -39,11 +39,11 @@ The CV is made of fixed A4 pages: text never flows to the next page by itself, a
 
 ```json
 "pages": {
-  "cv": {"pageBreaks": ["projects.neurino", "skills"]}
+  "cv": {"pageBreaks": ["projects.cnapse", "skills"]}
 }
 ```
 
-Each entry starts a new page, before a section (`skills`) or before a single record (`projects.neurino`). A section split this way keeps its title on the first part only. With `[]` there is one page. The order of the entries does not matter, and the build stops if an entry is not on the CV.
+Each entry starts a new page, before a section (`skills`) or before a single record (`projects.cnapse`). A section split this way keeps its title on the first part only. With `[]` there is one page. The order of the entries does not matter, and the build stops if an entry is not on the CV.
 
 ## Using this as a template
 
