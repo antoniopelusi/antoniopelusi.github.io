@@ -679,3 +679,25 @@ footer img {
         grid-row: 1;
     }
 }
+
+@media screen {
+    body {
+        text-shadow: 0 0 3px var(--dark), 0 0 3px var(--dark), 0 0 6px var(--dark), 0 0 6px var(--dark), 0 0 8px var(--dark);
+    }
+
+    ::selection {
+        text-shadow: none;
+    }
+}
+
+@media print {
+    canvas[data-seasons] {
+        display: none;
+    }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    header h1 {
+        cursor: pointer;
+    }
+}

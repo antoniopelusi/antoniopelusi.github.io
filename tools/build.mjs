@@ -42,6 +42,7 @@ const PAGES = {
     links: true,
     linkTitles: false,
     nav: true,
+    scripts: ["seasons"],
     actions: [],
     untitled: ["summary"],
     icons: ["links", "sections", "articles", "footer"],
@@ -682,7 +683,9 @@ ${schema}
         <link rel="stylesheet" href="${site.assets}/css/base.css" />
         <link rel="stylesheet" href="${site.assets}/css/${page}.css" />
 
-        <script src="${site.assets}/js/${page}.js" defer></script>
+        <script src="${site.assets}/js/${page}.js" defer></script>${(cfg.scripts ?? [])
+            .map((name) => `\n${INDENT}<script src="${site.assets}/js/${name}.js" defer></script>`)
+            .join("")}
     </head>
     <body>
         ${toHTML(main)}
