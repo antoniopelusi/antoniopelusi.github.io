@@ -384,7 +384,7 @@
               "type": "repository",
               "url": "https://github.com/antoniopelusi/liferay-portal-stripe",
               "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
+              "text": {"en": "View repository", "it": "Vedi il repository"}
             }
           ]
         }
@@ -428,7 +428,7 @@
               "type": "paper",
               "url": "https://doi.org/10.1007/978-3-032-41230-0_34",
               "cv": true,
-              "text": {"en": "Read paper", "it": "Leggi il paper"}
+              "text": {"en": "Read paper", "it": "Leggi l'articolo"}
             }
           ]
         },
@@ -487,7 +487,7 @@
               "type": "repository",
               "url": "https://github.com/antoniopelusi/sage",
               "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
+              "text": {"en": "View repository", "it": "Vedi il repository"}
             }
           ]
         },
@@ -515,19 +515,19 @@
               "type": "model",
               "url": "https://huggingface.co/antoniopelusi/plygpt",
               "cv": false,
-              "text": {"en": "View model", "it": "Vedi modello"}
+              "text": {"en": "View model", "it": "Vedi il modello"}
             },
             {
               "type": "dataset",
               "url": "https://huggingface.co/datasets/antoniopelusi/plygpt-dataset",
               "cv": false,
-              "text": {"en": "View dataset", "it": "Vedi dataset"}
+              "text": {"en": "View dataset", "it": "Vedi il dataset"}
             },
             {
               "type": "repository",
               "url": "https://github.com/antoniopelusi/plygpt",
               "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
+              "text": {"en": "View repository", "it": "Vedi il repository"}
             }
           ]
         },
@@ -539,8 +539,8 @@
           "title": "Quark",
           "subtitle": [
             {
-              "en": "A chat model in just 224 MB",
-              "it": "Un modello di chat in soli 224 MB"
+              "en": "A language model in just 224 MB",
+              "it": "Un modello linguistico in soli 224 MB"
             }
           ],
           "detail": null,
@@ -555,25 +555,25 @@
               "type": "chat",
               "url": "https://antoniopelusi.github.io/quark/",
               "cv": false,
-              "text": {"en": "Try the chat", "it": "Prova la chat"}
+              "text": {"en": "Open chat", "it": "Apri la chat"}
             },
             {
               "type": "model",
               "url": "https://huggingface.co/antoniopelusi/quark",
               "cv": false,
-              "text": {"en": "View model", "it": "Vedi modello"}
+              "text": {"en": "View model", "it": "Vedi il modello"}
             },
             {
               "type": "dataset",
               "url": "https://huggingface.co/datasets/antoniopelusi/quark-dataset",
               "cv": false,
-              "text": {"en": "View dataset", "it": "Vedi dataset"}
+              "text": {"en": "View dataset", "it": "Vedi il dataset"}
             },
             {
               "type": "repository",
               "url": "https://github.com/antoniopelusi/quark",
               "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
+              "text": {"en": "View repository", "it": "Vedi il repository"}
             }
           ]
         },
@@ -601,7 +601,7 @@
               "type": "repository",
               "url": "https://github.com/antoniopelusi/cnapse",
               "cv": true,
-              "text": {"en": "View repository", "it": "Vedi repository"}
+              "text": {"en": "View repository", "it": "Vedi il repository"}
             }
           ]
         },
