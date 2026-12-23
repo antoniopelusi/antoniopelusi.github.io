@@ -331,6 +331,7 @@ article li:has([data-type])::before {
     height: var(--li-icon-size);
 }
 
+article li:has([data-type="chat"])       { --li-icon: url("../icons/site/articles/bullets/chat-lines.svg"); }
 article li:has([data-type="repository"]) { --li-icon: url("../icons/site/articles/bullets/repository.svg"); }
 article li:has([data-type="paper"])      { --li-icon: url("../icons/site/articles/bullets/paper.svg"); }
 article li:has([data-type="thesis"])     { --li-icon: url("../icons/site/articles/bullets/thesis.svg"); }

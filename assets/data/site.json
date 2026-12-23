@@ -552,6 +552,12 @@
           ],
           "links": [
             {
+              "type": "chat",
+              "url": "https://antoniopelusi.github.io/quark/",
+              "cv": false,
+              "text": {"en": "Try the chat", "it": "Prova la chat"}
+            },
+            {
               "type": "model",
               "url": "https://huggingface.co/antoniopelusi/quark",
               "cv": false,
