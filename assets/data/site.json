@@ -532,46 +532,46 @@
           ]
         },
         {
-          "id": "quark",
+          "id": "cast",
           "cv": true,
           "date": null,
-          "icons": ["quark"],
-          "title": "Quark",
+          "icons": ["cast"],
+          "title": "CAST",
           "subtitle": [
             {
-              "en": "A language model in just 224 MB",
-              "it": "Un modello linguistico in soli 224 MB"
+              "en": "Character-Awaiting Small Transformer",
+              "it": "Character-Awaiting Small Transformer"
             }
           ],
           "detail": null,
           "bullets": [
             {
-              "en": "Built from scratch on a 4.6B-token corpus curated from 7 public sources, with its own BPE tokenizer, and released in GGUF to run locally with Ollama and llama.cpp.",
-              "it": "Realizzato da zero su un corpus da 4,6 miliardi di token curato da 7 fonti pubbliche, con tokenizer BPE proprio, e rilasciato in GGUF per l'esecuzione locale con Ollama e llama.cpp."
+              "en": "Built from scratch on a 4.6B-token corpus curated from 7 public sources: a 105M-parameter Transformer with RoPE, tied embeddings and its own BPE tokenizer, trained in two stages and released as a 224 MB GGUF.",
+              "it": "Realizzato da zero su un corpus da 4,6 miliardi di token curato da 7 fonti pubbliche: un Transformer da 105M di parametri con RoPE, embedding condivisi e tokenizer BPE proprio, addestrato in due fasi e rilasciato in un GGUF da 224 MB."
             }
           ],
           "links": [
             {
               "type": "chat",
-              "url": "https://antoniopelusi.github.io/quark/",
+              "url": "https://antoniopelusi.github.io/cast/",
               "cv": false,
               "text": {"en": "Open chat", "it": "Apri la chat"}
             },
             {
               "type": "model",
-              "url": "https://huggingface.co/antoniopelusi/quark",
+              "url": "https://huggingface.co/antoniopelusi/cast",
               "cv": false,
               "text": {"en": "View model", "it": "Vedi il modello"}
             },
             {
               "type": "dataset",
-              "url": "https://huggingface.co/datasets/antoniopelusi/quark-dataset",
+              "url": "https://huggingface.co/datasets/antoniopelusi/cast-dataset",
               "cv": false,
               "text": {"en": "View dataset", "it": "Vedi il dataset"}
             },
             {
               "type": "repository",
-              "url": "https://github.com/antoniopelusi/quark",
+              "url": "https://github.com/antoniopelusi/cast",
               "cv": true,
               "text": {"en": "View repository", "it": "Vedi il repository"}
             }
