@@ -244,7 +244,8 @@ body::before {
 
 body::after {
     right: var(--bubble-inset-x);
-    bottom: var(--bubble-inset-y);
+    top: calc(100vh - var(--bubble-inset-y) - var(--bubble-size-b));
+    top: calc(100lvh - var(--bubble-inset-y) - var(--bubble-size-b));
     width: var(--bubble-size-b);
     height: var(--bubble-size-b);
 }
