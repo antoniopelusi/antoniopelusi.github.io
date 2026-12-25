@@ -546,8 +546,8 @@
           "detail": null,
           "bullets": [
             {
-              "en": "Built from scratch on a 4.6B-token corpus curated from 7 public sources: a 105M-parameter Transformer with RoPE, tied embeddings and its own BPE tokenizer, trained in two stages and released as a 224 MB GGUF.",
-              "it": "Realizzato da zero su un corpus da 4,6 miliardi di token curato da 7 fonti pubbliche: un Transformer da 105M di parametri con RoPE, embedding condivisi e tokenizer BPE proprio, addestrato in due fasi e rilasciato in un GGUF da 224 MB."
+              "en": "Built from scratch on a 4.6B-token corpus from 7 public sources: a 105M-parameter Transformer with RoPE, tied embeddings and own BPE tokenizer, trained in two stages, released as GGUF (224 MB) + 9 fine-tuned Q4_0 characters (64 MB).",
+              "it": "Creato da zero su un corpus di 4,6B token da 7 fonti pubbliche: un Transformer da 105M parametri con RoPE, embedding condivisi e tokenizer BPE proprio, addestrato in due fasi, in GGUF (224 MB) + 9 personaggi fine-tuned Q4_0 (64 MB)."
             }
           ],
           "links": [
