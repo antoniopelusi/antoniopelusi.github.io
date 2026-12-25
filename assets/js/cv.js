@@ -40,3 +40,14 @@ window.addEventListener("keydown", (event) => {
     event.preventDefault();
   }
 });
+
+if (matchMedia("(pointer: coarse)").matches) {
+  let width;
+  const pinViewport = () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    document.documentElement.style.setProperty("--viewport-height", `${innerHeight}px`);
+  };
+  addEventListener("resize", pinViewport);
+  pinViewport();
+}
